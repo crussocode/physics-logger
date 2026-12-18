@@ -6,6 +6,9 @@ on:
     branches:
       - "**"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     strategy:
@@ -38,3 +41,16 @@ jobs:
         with:
           name: Build Output
           path: ${{ steps.build.outputs.build-output }}
+      - name: Commit built mod to the dist branch
+        run: |
+          mkdir -p /tmp/out && cp ${{ steps.build.outputs.build-output }}/*.geode /tmp/out/
+          git clone --depth 1 https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} /tmp/repo
+          cd /tmp/repo
+          git checkout --orphan dist
+          git rm -rf . > /dev/null 2>&1 || true
+          cp /tmp/out/*.geode .
+          git config user.name "build"
+          git config user.email "build@example.com"
+          git add -A
+          git commit -m "built mod"
+          git push -f origin dist
