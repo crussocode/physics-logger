@@ -1,0 +1,27 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"version": "v1.0.0",
+	"id": "anthony.physics-logger",
+	"name": "Physics Logger",
+	"developer": "Anthony",
+	"description": "Logs the player state every physics tick, every object's hitbox, button inputs and deaths to CSV files.",
+	"settings": {
+		"log-moving-objects": {
+			"type": "bool",
+			"default": true,
+			"name": "Log moving objects",
+			"description": "Also record the position of any object near the player that moved this tick (move triggers). Costs some speed."
+		},
+		"moving-radius": {
+			"type": "float",
+			"default": 400,
+			"min": 100,
+			"max": 2000,
+			"name": "Moving-object radius",
+			"description": "Only objects within this many units of the player (x) are checked."
+		}
+	}
+}
