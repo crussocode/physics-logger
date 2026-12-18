@@ -135,11 +135,11 @@ class $modify(LogBGL, GJBaseGameLayer) {
 };
 
 class $modify(LogPL, PlayLayer) {
-    bool init(GJGameLevel* level, bool dontCreateObjects) {
+    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
         auto& L = Logger::get();
         L.attempt = 0;
         L.dumpedObjects = false;
-        return PlayLayer::init(level, dontCreateObjects);
+        return PlayLayer::init(level, useReplay, dontCreateObjects);
     }
 
     void resetLevel() {
