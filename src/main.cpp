@@ -30,7 +30,7 @@ struct Logger {
 
     static Logger& get() { static Logger l; return l; }
 
-    std::filesystem::path dir() { return Mod::get()->getSaveDir(); }
+    std::filesystem::path dir() { return std::filesystem::path(Mod::get()->getSaveDir().native()); }
 
     void flushAll() {
         if (ticks.is_open()) ticks.flush();
